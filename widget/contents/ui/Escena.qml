@@ -216,8 +216,8 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: height / 2
-            color: Qt.tint(Kirigami.Theme.backgroundColor, Qt.alpha(Kirigami.Theme.highlightColor, pestana.containsMouse ? 0.55 : 0.3))
-            border.color: Qt.alpha(Kirigami.Theme.highlightColor, 0.7)
+            color: Qt.tint(Qt.alpha(escena.datos.piel.fondo, 1), Qt.alpha(Kirigami.Theme.textColor, pestana.containsMouse ? 0.2 : 0.08))
+            border.color: escena.datos.piel.linea
             Row {
                 anchors.centerIn: parent
                 spacing: 5

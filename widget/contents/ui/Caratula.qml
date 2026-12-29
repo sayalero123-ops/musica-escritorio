@@ -35,5 +35,7 @@ Rectangle {
         source: imagen
         maskEnabled: true
         maskSource: mascara
+        maskThresholdMin: 0.5  // con el corte a la mitad y suavizado, las esquinas no salen a escalones
+        maskSpreadAtMin: 1
     }
 }

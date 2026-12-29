@@ -76,12 +76,13 @@ PlasmoidItem {
         repeat: true
         triggeredOnStart: true
         running: root.mandos.activo && root.mandos.hay && !root.mandosTapados
-        onTriggered: root.ultimo.updatePosition()
+        onTriggered: { root.ultimo.updatePosition(); root.medirUltimo() }  // en pausa no avisa de la posición
     }
     Connections {
         target: root.ultimo
-        function onPositionChanged() { root.avanceUltimo = root.ultimo.length > 0 ? Math.min(1, root.ultimo.position / root.ultimo.length) : 0 }
+        function onPositionChanged() { root.medirUltimo() }
     }
+    function medirUltimo() { avanceUltimo = ultimo?.length > 0 ? Math.min(1, ultimo.position / ultimo.length) : 0 }
 
     // Primero tus listas que coinciden, al momento; debajo, las canciones de la búsqueda
     property string consulta: ""
@@ -144,7 +145,7 @@ PlasmoidItem {
         repeat: true
         triggeredOnStart: true
         running: root.titulo !== "" && root.torretaFuera && !root.torretaTapada
-        onTriggered: root.jugador.updatePosition()  // contesta luego, con onPositionChanged
+        onTriggered: { root.jugador.updatePosition(); root.medirAvance() }  // contesta luego, con onPositionChanged; en pausa no avisa
     }
 
     // De cada canción: si está vetada se salta, y con el cajón abierto se pide la letra
@@ -173,6 +174,7 @@ PlasmoidItem {
             })
         }
     }
+    function medirAvance() { avance = jugador?.length > 0 ? Math.min(1, jugador.position / jugador.length) : 0 }
     function situar() { msDe = (jugador?.position ?? 0) / 1000; msCuando = Date.now(); ms = msDe }
     onSonandoChanged: situar()
     Timer {
@@ -186,7 +188,7 @@ PlasmoidItem {
         target: root.jugador
         function onPositionChanged() {
             root.situar()
-            root.avance = root.jugador.length > 0 ? Math.min(1, root.jugador.position / root.jugador.length) : 0
+            root.medirAvance()
         }
     }
 
