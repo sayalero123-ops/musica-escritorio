@@ -57,3 +57,7 @@ Las voces de la torreta son opcionales y no hay programa que las saque: son arch
 - **Búsqueda:** `musica candidatas` mira primero en tus listas y luego en YouTube (guardado 14 días). Si ninguna se parece bastante, decide Claude (`elegir`, en el `cerebro.py` de GLaDOS). «YouTube Music search failed» es YouTube rechazando las búsquedas: se esperan 5 minutos antes de volver a intentarlo.
 - **La sesión de DJ** la monta `musica sesion` y la presenta GLaDOS (`sesion.py`).
 - **Tras un cambio en el widget:** `timeout 5 plasmawindowed local.musica` debe acabar con salida 124 antes de recargar la barra.
+
+## Licencia
+
+El código, con licencia [MIT](LICENSE). No cubre lo que es de Valve: ni Portal 2, ni las imágenes o voces que saques de él.
