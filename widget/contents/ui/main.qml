@@ -241,7 +241,15 @@ PlasmoidItem {
     }
     function leerExplicito() { pedir("explicito", undefined, r => { if (!r.error) root.oculto = r.oculto }) }
     onJugadorChanged: if (!cambiando) leerExplicito()
-    Component.onCompleted: { leerExplicito(); medir() }
+    // Si se apagó el PC con la torreta fuera, quedó guardado: al arrancar no sale hasta que GLaDOS pinche
+    property bool arrancada: false
+    Component.onCompleted: {
+        Plasmoid.configuration.torreta = false
+        Plasmoid.configuration.escondida = false
+        arrancada = true
+        leerExplicito()
+        medir()
+    }
 
     Plasmoid.onActivated: enfocar()  // atajo de teclado
 
@@ -291,7 +299,7 @@ PlasmoidItem {
     }
 
     property Torreta torreta: Torreta {
-        activa: Plasmoid.configuration.torreta
+        activa: root.arrancada && Plasmoid.configuration.torreta
         encima: Plasmoid.configuration.encima
         izquierda: Plasmoid.configuration.izquierda
         abajo: Plasmoid.configuration.abajo
