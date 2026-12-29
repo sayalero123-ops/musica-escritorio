@@ -60,4 +60,6 @@ Las voces de la torreta son opcionales y no hay programa que las saque: son arch
 
 ## Licencia
 
-El código, con licencia [MIT](LICENSE). No cubre lo que es de Valve: ni Portal 2, ni las imágenes o voces que saques de él.
+© 2026 sayalero123-ops. Con licencia [CC BY-NC-SA 4.0](LICENSE): puedes usarlo, cambiarlo y compartirlo **sin fines comerciales**, citando el origen y con tus cambios bajo la misma licencia.
+
+La carpeta `render/` va aparte, con [GPL 3.0 o posterior](render/LICENSE), porque usa Blender. Tampoco cubre lo que es de Valve: ni Portal 2, ni las imágenes o voces que saques de él.
