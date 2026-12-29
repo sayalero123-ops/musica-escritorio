@@ -52,7 +52,11 @@ PlasmoidItem {
         cubo: root.torretaFuera && (root.oido ?? root.ultimo) === root.jugador
         foto: ((root.oido ?? root.ultimo)?.artUrl ?? "").replace(/=s0$/, "=s480")
     }
+    property Piel piel: Piel {}
+    // La canción ya se ve en los controles o en la torreta: la barra no la repite
+    readonly property bool repetida: torretaFuera ? !torretaTapada : mandos.activo && mandos.hay && ultimo === jugador && !mandosTapados
     property Mandos mandos: Mandos {
+        piel: root.piel
         activo: !root.torretaFuera && Plasmoid.configuration.mandos
         hay: (root.ultimo?.track ?? "") !== ""
         onNota: { if (root.titulo !== "") root.jugador.Play(); else root.enfocar() }  // sigue con lo que hubiera a medias o abre el buscador
@@ -104,7 +108,14 @@ PlasmoidItem {
     signal cerrarBusqueda()
 
     Mpris.Mpris2Model { id: mpris }
+    function buscarJugador() {  // por si se ha ido uno y queda otro abierto
+        for (let i = 0; i < reproductores.count && !jugador; i++) {
+            const r = reproductores.objectAt(i)
+            if (r?.mio) jugador = r.caja
+        }
+    }
     Instantiator {
+        id: reproductores
         model: mpris
         delegate: QtObject {
             required property var model
@@ -116,7 +127,7 @@ PlasmoidItem {
             Component.onCompleted: if (mio) root.jugador = caja
             Component.onDestruction: {
                 if (espejo) return
-                if (root.jugador === caja) root.jugador = null
+                if (root.jugador === caja) { root.jugador = null; Qt.callLater(root.buscarJugador) }
                 if (root.oido === caja) root.oido = null
                 if (root.ultimo === caja) root.ultimo = null
             }
@@ -299,6 +310,7 @@ PlasmoidItem {
     }
 
     property Torreta torreta: Torreta {
+        piel: root.piel
         activa: root.arrancada && Plasmoid.configuration.torreta
         encima: Plasmoid.configuration.encima
         izquierda: Plasmoid.configuration.izquierda
@@ -359,7 +371,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 24
                 Layout.alignment: Qt.AlignVCenter
-                radius: 5
+                radius: 10
                 color: Qt.alpha(Kirigami.Theme.highlightColor, campo.activeFocus ? 0.3 : zona.hovered ? 0.2 : 0)
                 border.width: campo.activeFocus ? 1 : 0
                 border.color: Kirigami.Theme.highlightColor
@@ -372,7 +384,8 @@ PlasmoidItem {
                     width: 18
                     height: 18
                     radius: 4
-                    foto: root.foto
+                    foto: root.repetida ? "" : root.foto
+                    icono: root.repetida || !root.titulo ? "search-symbolic" : "emblem-music-symbolic"
                 }
                 Controles.TextField {
                     id: campo
@@ -407,8 +420,8 @@ PlasmoidItem {
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
                     textFormat: Text.PlainText
-                    text: root.aviso || (campo.activeFocus || !root.titulo ? "Escribe una canción o una lista…" : root.titulo + " — " + root.artista)
-                    color: Qt.alpha(Kirigami.Theme.textColor, campo.activeFocus || !root.titulo ? 0.6 : 1)
+                    text: root.aviso || (campo.activeFocus || !root.titulo || root.repetida ? "Escribe una canción o una lista…" : root.titulo + " — " + root.artista)
+                    color: Qt.alpha(Kirigami.Theme.textColor, campo.activeFocus || !root.titulo || root.repetida ? 0.6 : 1)
                     font.pixelSize: 13
                 }
                 Timer { id: espera; interval: 700; onTriggered: if (campo.text.trim().length > 2) root.buscar(campo.text.trim()) }
@@ -418,7 +431,7 @@ PlasmoidItem {
                 Layout.preferredWidth: 24
                 Layout.preferredHeight: 24
                 tam: 16
-                visible: root.titulo !== ""
+                visible: root.titulo !== "" && !root.repetida
                 icono: root.sonando ? "media-playback-pause-symbolic" : "media-playback-start-symbolic"
                 nombre: "Reproducir o pausar"
                 onClicked: root.mandar("PlayPause")
@@ -492,7 +505,7 @@ PlasmoidItem {
                         readonly property bool esLista: modelData.playlist_id !== undefined
                         width: 380
                         height: 46
-                        radius: 8
+                        radius: 10
                         color: Qt.alpha(Kirigami.Theme.highlightColor, index === root.elegido ? 0.35 : 0)
                         Caratula { id: portada; x: 6; anchors.verticalCenter: parent.verticalCenter; width: 36; height: 36; radius: 6; foto: fila.modelData.foto ?? ""; icono: fila.esLista ? "view-media-playlist-symbolic" : "emblem-music-symbolic" }
                         Column {

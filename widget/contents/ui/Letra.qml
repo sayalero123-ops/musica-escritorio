@@ -25,9 +25,10 @@ Rectangle {
         desliza.restart()
     }
 
-    radius: 20
-    color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.94)
-    border.color: Qt.alpha(Kirigami.Theme.highlightColor, 0.55)
+    property var piel
+    radius: piel.radio
+    color: piel.fondo
+    border.color: piel.linea
     clip: true
 
     ListView {

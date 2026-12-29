@@ -51,25 +51,21 @@ Item {
         Behavior on opacity { NumberAnimation { duration: 220 } }
 
         readonly property int hueco: 132  // lo que ocupan la torreta y el cubo
-        readonly property int radio: 24
+        readonly property int radio: escena.datos.piel.radio
 
         // Fondo con los colores de la skin
         Rectangle {
             anchors.fill: parent
             radius: tarjeta.radio
-            border.color: Qt.alpha(Kirigami.Theme.highlightColor, 0.55)
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.94) }
-                GradientStop { position: 1; color: Qt.alpha(Qt.tint(Kirigami.Theme.backgroundColor, Qt.alpha(Kirigami.Theme.highlightColor, 0.28)), 0.94) }
-            }
+            color: escena.datos.piel.fondo
+            border.color: escena.datos.piel.linea
         }
 
         CaratulaPortal {
             id: caratula
             anchors { right: parent.right; top: parent.top; bottom: parent.bottom; margins: 14 }
             width: height
-            radius: 14
+            radius: 10
             foto: escena.datos.foto
             cancion: escena.datos.titulo + escena.datos.artista
         }
@@ -189,6 +185,7 @@ Item {
     }
 
     Letra {
+        piel: escena.datos.piel
         id: letra
         x: tarjeta.x + 88
         y: escena.datos.letraArriba ? 18 - 8 - height : 196 + 8

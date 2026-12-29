@@ -7,6 +7,7 @@ import org.kde.layershell as LayerShell
 QtObject {
     id: torreta
 
+    property var piel
     property bool activa: false
     property bool encima: false
     property int izquierda

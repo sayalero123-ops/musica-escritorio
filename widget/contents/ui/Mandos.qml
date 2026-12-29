@@ -8,6 +8,7 @@ import org.kde.layershell as LayerShell
 Window {
     id: mandos
 
+    property var piel
     property bool activo: false
     property bool hay: false            // hay canción
     property real ancho: hay ? 1 : 0    // 0: botón, 1: barra
@@ -59,27 +60,12 @@ Window {
         anchors.centerIn: parent
         width: 60 + 500 * mandos.ancho
         height: 60 + 24 * mandos.ancho
-        radius: 30 - 8 * mandos.ancho
+        radius: mandos.piel.radio
+        color: mandos.piel.fondo
+        border.color: mandos.piel.linea
         clip: true
         opacity: mandos.activo ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 350 } }
-        border.color: Qt.alpha(mandos.claro, 0.4)
-        gradient: Gradient {
-            GradientStop { position: 0; color: Qt.alpha(Qt.tint(Kirigami.Theme.backgroundColor, Qt.alpha(Kirigami.Theme.highlightColor, 0.3)), 0.62) }
-            GradientStop { position: 1; color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.55) }
-        }
-        Rectangle {  // brillo del borde de arriba; en el botón parecería un corte
-            opacity: mandos.ancho
-            anchors { top: parent.top; topMargin: 1; horizontalCenter: parent.horizontalCenter }
-            width: parent.width - 60 + 30 * (1 - mandos.ancho)
-            height: 1
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: "transparent" }
-                GradientStop { position: 0.5; color: Qt.alpha(Kirigami.Theme.textColor, 0.55) }
-                GradientStop { position: 1; color: "transparent" }
-            }
-        }
 
         Icono {
             anchors.fill: parent
