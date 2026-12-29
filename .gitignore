@@ -1,0 +1,5 @@
+__pycache__/
+# Sale del Portal 2 de cada uno (imágenes y voces): no se reparte.
+*.webp
+!/widget/contents/ui/sombra.webp
+*.ogg

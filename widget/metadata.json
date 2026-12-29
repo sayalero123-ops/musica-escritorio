@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.musica",
+        "Name": "Música",
+        "Description": "Busca y pon canciones de Metrolist desde la barra, con una torreta en el escritorio",
+        "Icon": "emblem-music-symbolic",
+        "Category": "Multimedia",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
