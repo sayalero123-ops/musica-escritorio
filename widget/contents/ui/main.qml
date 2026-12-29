@@ -109,16 +109,19 @@ PlasmoidItem {
         delegate: QtObject {
             required property var model
             readonly property var caja: model.container
-            readonly property bool mio: model.identity === "Metrolist"
+            // playerctld y el multiplexor de Plasma repiten el nombre del que suena: al irse ellos se perdía Metrolist
+            readonly property bool espejo: model.isMultiplexer === true || caja?.objectName === "playerctld"
+            readonly property bool mio: !espejo && model.identity === "Metrolist"
             onMioChanged: if (mio) root.jugador = caja
             Component.onCompleted: if (mio) root.jugador = caja
             Component.onDestruction: {
+                if (espejo) return
                 if (root.jugador === caja) root.jugador = null
                 if (root.oido === caja) root.oido = null
                 if (root.ultimo === caja) root.ultimo = null
             }
             // Cualquier programa que suene (Metrolist, el navegador…) mueve el círculo
-            readonly property bool suena: caja?.playbackStatus === Mpris.PlaybackStatus.Playing
+            readonly property bool suena: !espejo && caja?.playbackStatus === Mpris.PlaybackStatus.Playing
             onSuenaChanged: {
                 if (suena) { callado.stop(); root.oido = caja; root.ultimo = caja }
                 else if (root.oido === caja) callado.restart()
